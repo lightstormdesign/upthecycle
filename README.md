@@ -1,6 +1,6 @@
 # Up The Cycle
 
-Static site: plain HTML, CSS and JavaScript, with no build step. On Cloudflare Pages, leave the build command empty and serve the repository root.
+Static site: plain HTML, CSS and JavaScript, with no build step. It runs on Cloudflare Workers as static files: `wrangler.jsonc` holds the settings, `.assetsignore` lists what stays off the site, and each push to `main` deploys.
 
 - `js/products.js`: the shop list (names, prices, sizes, sold tags)
 - `js/site.js`: cart and inquiry form
