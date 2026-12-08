@@ -37,7 +37,7 @@
       var priced = items.every(function (p) { return p.price != null; });
       var total = items.reduce(function (n, p) { return n + (p.price || 0); }, 0);
       body.innerHTML = '<ul class="cart-list">' + items.map(function (p) {
-        return '<li><img src="' + img(p.images[0], 700) + '" alt="" width="72" height="90"><div><a href="product.html?id=' + p.id + '">' + p.name + "</a><span>" + money(p) +
+        return '<li><img src="' + img(p.images[0], 700) + '" alt="" width="72" height="90"><div><a href="shop.html#' + p.id + '">' + p.name + "</a><span>" + money(p) +
           '</span><button class="text-button" data-remove="' + p.id + '" aria-label="Remove ' + p.name + '">Remove</button></div></li>';
       }).join("") + "</ul>" + (priced ? '<p class="cart-total"><span>Total</span><span>$' + total + "</span></p>" : "") +
         '<p>Online checkout is on its way. For now, send Hailey your picks to buy them.</p><a class="button" href="custom.html?about=shop#inquire">Send my picks</a>';
@@ -60,43 +60,6 @@
     }
   });
   window.addEventListener("storage", drawCart);
-
-  /* ---------- product grids ---------- */
-  function card(p) {
-    return '<li><a class="piece" href="product.html?id=' + p.id + '"><span class="piece-photo"><img loading="lazy" src="' + img(p.images[0], 700) + '" alt="" width="525" height="700">' +
-      (p.sold ? '<span class="sold">Sold</span>' : "") + '</span><span class="piece-name">' + p.name + '</span><span class="piece-price">' + money(p) + "</span></a></li>";
-  }
-  var featured = $("[data-featured]");
-  if (featured) featured.innerHTML = featured.dataset.featured.split(" ").map(find).filter(Boolean).map(card).join("");
-
-  var grid = $("[data-grid]");
-  if (grid) {
-    var show = function (type) {
-      var list = all.filter(function (p) { return type === "all" || p.type === type; });
-      grid.innerHTML = list.map(card).join("");
-      $("[data-status]").textContent = list.length + (list.length === 1 ? " piece" : " pieces");
-      document.querySelectorAll("[data-filter]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.filter === type)); });
-    };
-    document.querySelectorAll("[data-filter]").forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.filter); }); });
-    show("all");
-  }
-
-  /* ---------- single piece ---------- */
-  var detail = $("[data-product]");
-  if (detail) {
-    var p = find(new URLSearchParams(location.search).get("id"));
-    if (!p) {
-      detail.innerHTML = '<div class="product-text"><h1>We can’t find that piece</h1><p>It may have gone to its new home.</p><a class="button" href="shop.html">Back to the shop</a></div>';
-    } else {
-      document.title = p.name + " | Up The Cycle";
-      detail.innerHTML = '<div class="product-photos">' + p.images.map(function (n, i) {
-        return '<img src="' + img(n, 1500) + '" alt="' + p.name + (p.images.length > 1 ? (i ? ", front" : ", back") : "") + '">';
-      }).join("") + '</div><div class="product-text"><h1>' + p.name + '</h1><p class="product-price">' + money(p) + "</p><p>" + p.about + "</p>" +
-        (p.size ? "<p>Size " + p.size + "</p>" : "") + "<p>One of one. When it’s gone, it’s gone.</p>" +
-        (p.sold ? '<p><strong>Sold.</strong></p><a class="button" href="custom.html">Ask for something like it</a>' : '<button class="button" data-add="' + p.id + '">Add to cart</button>') +
-        '<p class="give-note">10% of profits currently go to <a href="https://protecttheporkie.com">Protect the Porkie</a>.</p></div>';
-    }
-  }
 
   /* ---------- inquiry form: opens the visitor's email app with everything filled in ---------- */
   var form = $("[data-inquiry]");
@@ -134,4 +97,5 @@
   }
 
   drawCart();
+  window.UTC = { find: find, money: money, drawCart: drawCart };
 })();

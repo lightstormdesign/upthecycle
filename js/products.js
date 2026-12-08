@@ -25,5 +25,26 @@ window.PRODUCTS = [
   { id: "magenta-painting", name: "Magenta ripple", type: "paintings", price: null, size: "", sold: false,
     images: ["magenta-painting"], about: "Original painting on canvas. Bands of magenta, coral and black ripple out from the center over soft blue." },
   { id: "painted-record", name: "Painted record", type: "paintings", price: null, size: "", sold: false,
-    images: ["painted-record"], about: "A wild animal in profile, painted in quick strokes of rust, gold and white on a vinyl record. Signed 2015." }
+    images: ["painted-record"], about: "A lion in profile, painted in quick strokes of rust, gold and white on a vinyl record. Signed 2015." }
 ];
+
+/* DETAILS FOR THE RAIL. Leave anything out and the site simply doesn't show it. Never guess: ask Hailey.
+   measurements: "Chest 22 in, length 24 in"
+   from / found / time: the origin card (what it was made from, where that was found, how long it took)
+   hang:  "hanger", "clip" (paintings) or "photo" (a clipped print, for pieces with no hanger photo yet)
+   views: one tag on a string per photo. For a before photo, add { img, w, h, label: "Before" }
+   scale: size on the rail; neck: where the hook sits, in % from the left; drop: how far below the rail it starts;
+   bare: true shows the whole hanger, for wide necks where it can be seen */
+window.RAIL = {
+  "butterfly-jacket": { hang: "hanger", scale: .86, neck: 53, views: [{ img: "butterfly-jacket", w: 1000, h: 955, label: "Back" }] },
+  "giraffe-poncho": { hang: "hanger", scale: 1.06, neck: 51, views: [{ img: "giraffe-poncho", w: 644, h: 1000, label: "Front" }] },
+  "frida-denim": { hang: "hanger", scale: .75, neck: 50, views: [{ img: "frida-denim-back", w: 1000, h: 749, label: "Back" }, { img: "frida-denim-front", w: 1000, h: 829, label: "Front" }] },
+  "heart-painting": { hang: "clip", scale: .76, neck: 50, views: [{ img: "heart-painting", w: 1000, h: 946, label: "Front" }] },
+  "poem-denim": { hang: "hanger", scale: .98, neck: 50, from: "Grey denim and ChocolaTree cloth napkins", views: [{ img: "poem-denim-back", w: 851, h: 1000, label: "Back" }, { img: "poem-denim-front", w: 813, h: 1000, label: "Front" }] },
+  "mission-flannel": { hang: "hanger", scale: .96, neck: 50, views: [{ img: "mission-flannel", w: 753, h: 1000, label: "Back" }] },
+  "painted-record": { hang: "clip", scale: .66, neck: 50, views: [{ img: "painted-record", w: 990, h: 1000, label: "Front" }] },
+  "wild-things-shirt": { hang: "hanger", scale: .9, neck: 55, views: [{ img: "wild-things-shirt", w: 842, h: 1000, label: "Front" }] },
+  "fringe-tee": { hang: "hanger", bare: true, scale: .74, neck: 50, from: "A cotton tee and a ChocolaTree cloth napkin", views: [{ img: "fringe-tee", w: 1000, h: 924, label: "Front" }] },
+  "split-plaid": { hang: "photo", scale: .66, neck: 50, from: "Two flannel shirts and a ChocolaTree cloth napkin", views: [{ img: "split-plaid", w: 1000, h: 1000, label: "Back" }] },
+  "magenta-painting": { hang: "clip", scale: .7, neck: 50, views: [{ img: "magenta-painting", w: 1000, h: 990, label: "Front" }] }
+};

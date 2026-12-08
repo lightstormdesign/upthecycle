@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Shop | Up The Cycle</title>
 <meta name="description" content="Shop one-of-one upcycled clothing and original paintings by Hailey Love.">
 <meta property="og:title" content="Shop | Up The Cycle">
@@ -10,33 +11,33 @@
 <link rel="icon" href="images/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&amp;family=IM+Fell+DW+Pica&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica:ital@0;1&amp;family=Schibsted+Grotesk:wght@400;600;700&amp;display=swap">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/rail.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="brand" href="index.html"><img class="ink" src="images/mark.png" alt="" width="262" height="348">up the cycle</a>
+  <a class="brand" href="index.html"><img src="images/worlds/mark.webp" alt="" width="262" height="348">up the cycle</a>
   <nav aria-label="Main"><a href="shop.html" aria-current="page">Shop</a><a href="about.html">About</a><a href="custom.html">Custom &amp; bookings</a></nav>
   <button class="text-button" data-cart>Cart (<span data-count>0</span>)</button>
 </header>
 <main id="main">
-<section class="page-head turquoise stack"><h1>The shop</h1><p>Every piece is one of one. When it’s gone, it’s gone.</p></section>
-<section class="band seam">
-  <div class="band-head">
-    <div class="filters" role="group" aria-label="Filter the shop"><button data-filter="all" aria-pressed="true">All</button><button data-filter="clothing" aria-pressed="false">Clothing</button><button data-filter="paintings" aria-pressed="false">Paintings</button></div>
-    <p data-status role="status"></p>
+<section class="stage wall" aria-labelledby="rail-title">
+  <div class="stage-words">
+    <h1 id="rail-title">Everything here is one of <em>one</em></h1>
+    <p class="stage-tools"><span>(drop 01)</span><button class="round" data-slide="-1" aria-label="Slide the rail left">&larr;</button><button class="round" data-slide="1" aria-label="Slide the rail right">&rarr;</button></p>
   </div>
-  <ul class="pieces" data-grid></ul>
-  <noscript><p>The shop needs JavaScript. You can also email upthecycle@aol.com.</p></noscript>
+  <div class="rail"><div class="rack"><div class="rod"><i></i><i></i></div><ul data-rail></ul></div></div>
+  <noscript><p>The rail needs JavaScript. You can also email upthecycle@aol.com.</p></noscript>
 </section>
-<section class="split pink seam">
-  <img loading="lazy" src="images/market-table-1500.jpg" alt="Hailey beside a table of art prints and a rail of upcycled clothing">
-  <div class="stack"><h2>Looking for something smaller?</h2><p>Hailey also makes art prints, bookmarks, stickers and magnets. Ask what’s available right now.</p><a class="button" href="custom.html?about=shop#inquire">Ask Hailey</a></div>
+<section class="tale flip sage">
+  <div class="stack"><h2>Looking for something <em>smaller</em>?</h2><p>Hailey also makes art prints, bookmarks, stickers and magnets. Ask what’s available right now.</p><a class="button" href="custom.html?about=shop#inquire">Ask Hailey</a></div>
+  <figure class="print"><img loading="lazy" src="images/market-table-1500.jpg" alt="Hailey beside a table of art prints and a rail of upcycled clothing"><figcaption class="cap">(the rail, in person)</figcaption></figure>
 </section>
-<section class="band lavender seam stack">
-  <h2>Every piece gives a little back</h2>
-  <p>10% of profits currently go to <a href="https://protecttheporkie.com">Protect the Porkie</a>, as part of Hailey’s support for wildlife conservation.</p>
+<section class="tale lavender">
+  <div class="stack"><h2>Every piece gives a little <em>back</em></h2><p>10% of profits currently go to <a href="https://protecttheporkie.com">Protect the Porkie</a>, as part of Hailey’s support for wildlife conservation.</p></div>
+  <div class="pair-cut"><span class="float" data-depth="32" style="right:12%;top:18%;width:68%;--t:24s"><img src="images/collage/float-butterfly.webp" alt="" width="360" height="296"><span class="cap">(from the back of a jacket)</span></span></div>
 </section>
 </main>
 <footer class="foot">
@@ -46,5 +47,7 @@
 </footer>
 <script src="js/products.js"></script>
 <script src="js/site.js"></script>
+<script src="js/rail.js"></script>
+<script src="js/motion.js"></script>
 </body>
 </html>
