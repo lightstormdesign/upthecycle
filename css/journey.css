@@ -5,8 +5,37 @@
 .scene .plate { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .words { position: relative; z-index: 2; height: 100svh; padding: clamp(1.5rem, 5vh, 3.5rem) var(--gutter); display: grid; }
 
-.s-sky .plate { object-position: 50% 0; transform-origin: 50% 70%; }
-.s-sky::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(24 12 8 / .62)); z-index: 1; }
+.s-sky .plate { object-position: 50% 0; }
+.s-sky .dusk { position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(24 12 8 / .62)); z-index: 1; }
+
+/* The unzip. Each half of the landscape turns about the zipper pull; below the pull, .closed shows the landscape still zipped.
+   Only transform and opacity change. Without .live it is one still photo. */
+.zip, .zip .half, .zip .closed, .zip .in { position: absolute; inset: 0; }
+.zip .crop { position: absolute; top: 0; bottom: 0; overflow: hidden; width: calc(50% + 1px); }
+.zip .crop .plate { width: 200%; max-width: none; }
+.zip .l .crop { left: 0; }
+.zip .r .crop { right: 0; }
+.zip .r .crop .plate { left: -100%; }
+.zip .half { transform-origin: 50% 0; }
+.zip .closed { overflow: hidden; }
+/* zipper tape cut from Hailey's denim, with brass teeth that mesh across the middle */
+.zip .seam { position: absolute; top: 0; bottom: 0; width: 26px; }
+.zip .seam::before, .zip .seam::after { content: ""; position: absolute; top: 0; bottom: 0; }
+.zip .seam::before { width: 16px; background: #3d4f66 url(../images/worlds/denim.webp) center / 220px; box-shadow: inset 0 0 6px rgb(10 14 24 / .6); }
+.zip .seam::after { width: 14px; background: repeating-linear-gradient(180deg, transparent 0 1px, #6d4f25 1px 2px, #f1d79c 2px 4px, #b88d4c 4px 6px, #5c4120 6px 7px, transparent 7px 12px); }
+.zip .l .seam, .zip .seam.l { left: calc(50% - 22px); }
+.zip .l .seam::before, .zip .seam.l::before { left: 0; }
+.zip .l .seam::after, .zip .seam.l::after { left: 13px; }
+.zip .r .seam, .zip .seam.r { left: calc(50% - 4px); }
+.zip .r .seam::before, .zip .seam.r::before { right: 0; }
+.zip .r .seam::after, .zip .seam.r::after { left: 0; background-position: 0 6px; }
+.zip .pull { position: absolute; left: 50%; top: 10%; height: 8.5%; width: auto; aspect-ratio: 40 / 90; z-index: 1; transform: translateX(-50%); }
+.thread { position: absolute; inset: 0; overflow: hidden; z-index: 1; pointer-events: none; }
+.thread svg { position: absolute; top: 0; left: 50%; height: 100%; width: auto; aspect-ratio: 1; margin-left: calc(max(100lvh, 100vh) / -2); overflow: visible; }
+.thread path { fill: none; stroke: #e64b6e; stroke-width: 2.6px; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.thread .tall, .zip .half, .zip .seam, .zip .pull, .thread { display: none; }
+.live .zip .half, .live .zip .seam, .live .zip .pull, .live .thread { display: block; }
+.live .zip .seam, .live .zip .pull { opacity: 0; }
 .s-sky .person { position: absolute; left: 50%; bottom: 0; height: 66%; width: auto; max-width: none; margin-left: -27svh; aspect-ratio: 885 / 1100; transform-origin: 48% 88%; }
 .s-sky .words { grid-template-rows: auto 1fr; padding-top: 6.2rem; }
 .s-sky h1 { justify-self: center; text-align: center; font-size: clamp(2.35rem, min(6vw, 10.5vh), 6.25rem); max-width: 15em; }
@@ -36,8 +65,9 @@
 .live { height: calc(var(--unit) * 6.1 + max(100lvh, 100vh)); position: relative; --unit: 92vh; }
 .live .frame { position: sticky; top: 0; height: max(100lvh, 100vh); overflow: hidden; }
 .live .scene { position: absolute; inset: 0; min-height: 0; visibility: hidden; }
-.live .s-cloth, .live .s-wall { z-index: 1; }
-.live .s-wall { z-index: 2; }
+.live .s-sky { z-index: 3; }
+.live .s-cloth { z-index: 2; }
+.live .s-wall { z-index: 4; }
 .live .s-cloth .strips div { will-change: transform; }
 .finale > img { object-position: 50% 20%; }
 
@@ -46,6 +76,8 @@
   .s-sky .words { padding-top: 8.4rem; }
   .s-sky h1 { font-size: clamp(2rem, 10vw, 3.4rem); }
   .s-sky .person { height: 60%; margin-left: -24.2svh; }
+  .thread .wide { display: none; }
+  .thread .tall { display: block; }
   .s-sky .side { justify-self: stretch; width: auto; gap: .9rem; }
   .s-sewing .plate { object-position: 70% 50%; }
   .s-wall .words { grid-template-columns: 1fr; grid-template-rows: auto 1fr; padding-top: 3rem; gap: 1rem; }

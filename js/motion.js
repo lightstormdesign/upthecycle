@@ -14,6 +14,14 @@
     trip.classList.add("live");
     ["sky", "heart", "cloth", "sewing", "wall"].forEach(function (k) { var n = trip.querySelector(".s-" + k); scenes[k] = { n: n, plate: n.querySelector(".plate"), words: n.querySelector(".words") }; });
     scenes.person = trip.querySelector(".person");
+    scenes.halves = Array.from(trip.querySelectorAll(".zip .half"));
+    scenes.closed = trip.querySelector(".zip .closed");
+    scenes.inner = trip.querySelector(".zip .in");
+    scenes.seams = Array.from(trip.querySelectorAll(".zip .seam"));
+    scenes.pull = trip.querySelector(".zip .pull");
+    scenes.dusk = trip.querySelector(".dusk");
+    scenes.thread = trip.querySelector(".thread");
+    scenes.spool = trip.querySelector(".thread svg");
     scenes.strips = Array.from(trip.querySelectorAll(".strips div"));
     scenes.jacket = trip.querySelector(".turn .coat");
     scenes.napkin = trip.querySelector(".turn .napkin");
@@ -39,26 +47,44 @@
   }
   function travel(t) {
     var S = scenes;
-    if (seen(S.sky, t < 1.25)) {
-      put(S.sky.plate, "transform", "scale(" + at(t, [[0, 1], [1.25, 1.22]]).toFixed(4) + ")");
-      put(S.person, "transform", "scale(" + at(t, [[0, 1], [1.25, 3.4]]).toFixed(4) + ")");
+    /* 0 to 1.7: a thread runs from Hailey's shirt to a zipper pull, the pull slides down, and the landscape opens like a jacket */
+    if (seen(S.sky, t < 1.7)) {
       words(S.sky, t, -2, -1, .12, .6);
-    }
-    if (seen(S.heart, t > .7 && t < 3)) {
-      put(S.heart.n, "opacity", at(t, [[.7, 0], [1.2, 1]]).toFixed(3));
-      put(S.heart.plate, "transform", "scale(" + at(t, [[.7, 1.45], [1.45, 1], [1.95, 1.04], [2.9, 4.6]]).toFixed(4) + ")");
-      words(S.heart, t, 1.15, 1.45, 1.9, 2.15);
-    }
-    if (seen(S.cloth, t > 2.2 && t < 4.35)) {
-      S.strips.forEach(function (n, i) {
-        var y = at(t, [[2.2 + i * .09, i % 2 ? -104 : 104], [2.65 + i * .09, 0]]);
-        var x = at(t, [[3.55, 0], [4.35, i < 2 ? -205 : 205]]);
-        put(n, "transform", "translate3d(" + x.toFixed(2) + "%," + y.toFixed(2) + "%,0)");
+      var reel = at(t, [[.08, 0], [.55, 1]]), gone = at(t, [[.62, 1], [.85, 0]]);
+      put(S.thread, "transform", "translate3d(0," + (100 * (1 - reel)).toFixed(2) + "%,0)");
+      put(S.spool, "transform", "translate3d(0," + (-100 * (1 - reel)).toFixed(2) + "%,0)");
+      put(S.thread, "opacity", gone.toFixed(3));
+      var show = at(t, [[.35, 0], [.55, 1]]).toFixed(3);
+      S.seams.forEach(function (n) { put(n, "opacity", show); });
+      var p = at(t, [[.6, 10], [1.3, 108]]);            /* where the pull is, in % of the frame's height */
+      var turn = at(t, [[.6, 0], [1.3, 11], [1.7, 22]]), out = at(t, [[1.25, 0], [1.7, 64]]);
+      var grow = (1 + Math.sin(turn * Math.PI / 180) * 2.2).toFixed(4);
+      S.halves.forEach(function (n, i) {
+        var d = i ? 1 : -1;
+        put(n, "transform", "translate3d(" + (d * out).toFixed(2) + "%,0,0) translateY(" + p.toFixed(2) + "%) rotate(" + (d * turn).toFixed(3) + "deg) scale(" + grow + ") translateY(" + (-p).toFixed(2) + "%)");
       });
-      words(S.cloth, t, 2.8, 3.05, 3.4, 3.65);
+      put(S.closed, "transform", "translate3d(0," + p.toFixed(2) + "%,0)");
+      put(S.inner, "transform", "translate3d(0," + (-p).toFixed(2) + "%,0)");
+      put(S.pull, "opacity", (+show * at(t, [[1.15, 1], [1.3, 0]])).toFixed(3));
+      put(S.pull, "transform", "translate3d(-50%," + ((p - 10) / 8.5 * 100).toFixed(2) + "%,0) scale(" + at(t, [[.35, .6], [.6, 1]]).toFixed(3) + ")");
+      put(S.dusk, "opacity", at(t, [[.6, 1], [1.1, 0]]).toFixed(3));
+      put(S.person, "transform", "translate3d(0," + at(t, [[1.0, 0], [1.6, 105]]).toFixed(2) + "%,0)");
     }
-    if (seen(S.sewing, t > 3.5 && t < 5.2)) {
-      put(S.sewing.plate, "transform", "scale(" + at(t, [[3.5, 1.28], [5.2, 1]]).toFixed(4) + ")");
+    /* inside: the fabrics, which part to show the heart painting */
+    if (seen(S.cloth, t > .55 && t < 2.85)) {
+      S.strips.forEach(function (n, i) {
+        var x = at(t, [[2.1 + i * .04, 0], [2.8, i < 2 ? -205 : 205]]);
+        put(n, "transform", "translate3d(" + x.toFixed(2) + "%,0,0)");
+      });
+      words(S.cloth, t, 1.5, 1.72, 1.95, 2.15);
+    }
+    if (seen(S.heart, t > 2.05 && t < 3.75)) {
+      put(S.heart.plate, "transform", "scale(" + at(t, [[2.05, 1.14], [2.85, 1], [3.75, 1.04]]).toFixed(4) + ")");
+      words(S.heart, t, 2.55, 2.8, 3.15, 3.4);
+    }
+    if (seen(S.sewing, t > 3.35 && t < 5.2)) {
+      put(S.sewing.n, "transform", "translate3d(0," + at(t, [[3.35, 100], [3.85, 0]]).toFixed(2) + "%,0)");
+      put(S.sewing.plate, "transform", "scale(" + at(t, [[3.35, 1.28], [5.2, 1]]).toFixed(4) + ")");
       words(S.sewing, t, 3.95, 4.25, 4.6, 4.9);
     }
     if (seen(S.wall, t > 4.6)) {

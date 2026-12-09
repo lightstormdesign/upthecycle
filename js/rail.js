@@ -6,6 +6,7 @@
   var calm = matchMedia("(prefers-reduced-motion: reduce)");
   var only = rail.dataset.rail ? rail.dataset.rail.split(" ") : Object.keys(window.RAIL);
   var scroller = rail.closest(".rail");
+  var line = !!rail.closest(".line");   /* the clothesline: twine and wooden pins instead of the steel rail and hangers */
   var items = only.filter(U.find).map(function (id) { return Object.assign({}, U.find(id), window.RAIL[id]); });
 
   /* shop.html?demo fills in sample details, to show what finished pieces look like. Sample text never appears otherwise. */
@@ -27,9 +28,11 @@
   }
   function hung(p, view, big, alt) {
     var fit = Math.min(1, 1.02 * view.h / view.w), hanger = p.hang === "hanger" ? "hanger" : "clips";
+    var pins = p.pins || [[50, 0]], py = pins.reduce(function (n, q) { return n + q[1]; }, 0) / pins.length;
+    var grip = line ? pins.map(function (q) { return '<img class="pin" src="images/rail/pin.svg" alt="" style="left:' + q[0] + "%;top:" + q[1] + '%">'; }).join("") : "";
     return '<span class="hung' + (p.sold || view.blank ? " gone" : "") + (p.bare ? " bare" : "") + '" data-hang="' + p.hang + '" style="--scale:' + p.scale + ";--ratio:" + (view.w / view.h).toFixed(4) + ";--neck:" + (view.neck || p.neck) + "%;--big:" + fit.toFixed(3) + ";--drop:" + (view.drop || p.drop || (hanger === "hanger" ? 8.4 : 11.2)) + '"><span class="lift">' +
-      '<img class="hanger" src="images/rail/' + hanger + '.webp" alt="" width="845" height="346"><span class="cloth">' + shadow("shade", 150, view) + shadow("near", 300, view) +
-      '<img src="images/rail/' + view.img + (big ? "" : "-s") + '.webp" width="' + view.w + '" height="' + view.h + '" alt="' + alt + '" draggable="false"></span></span></span>';
+      (line ? "" : '<img class="hanger" src="images/rail/' + hanger + '.webp" alt="" width="845" height="346">') + '<span class="cloth" style="--py:' + py.toFixed(2) + '">' + (line ? "" : shadow("shade", 150, view) + shadow("near", 300, view)) +
+      '<img src="images/rail/' + view.img + (big ? "" : "-s") + '.webp" width="' + view.w + '" height="' + view.h + '" alt="' + alt + '" draggable="false">' + grip + "</span></span></span>";
   }
 
   rail.innerHTML = items.map(function (p, i) {
@@ -37,6 +40,39 @@
       '<span class="peg-label"><b>' + p.name + "</b><span>" + (p.sold ? "Found a home" : U.money(p)) + "</span></span></button></li>";
   }).join("");
   var pegs = Array.from(rail.querySelectorAll(".peg"));
+
+  /* The twine runs through every pin: taut across a piece, sagging between pieces, tied to a post at each end. */
+  if (line) {
+    var rack = rail.closest(".rack"), svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "twine"); svg.setAttribute("aria-hidden", "true");
+    rack.insertBefore(svg, rack.firstChild);
+    var lay = function () {
+      var box = rack.getBoundingClientRect(), pts = [];
+      rail.querySelectorAll(".pin").forEach(function (n) {
+        var r = n.getBoundingClientRect();
+        pts.push({ x: r.left + r.width / 2 - box.left, y: r.top + r.height * .3 - box.top, of: n.closest("li") });
+      });
+      if (!pts.length) return;
+      pts.sort(function (a, b) { return a.x - b.x; });
+      var pad = parseFloat(getComputedStyle(rail).paddingLeft) || 40, y0 = pts[0].y - pts[0].y * .04;
+      var post = [Math.max(12, pad * .35), box.width - Math.max(12, pad * .35)];
+      var all = [{ x: post[0], y: y0 }].concat(pts, [{ x: post[1], y: y0 }]), d = "M" + all[0].x.toFixed(1) + " " + all[0].y.toFixed(1);
+      for (var i = 1; i < all.length; i++) {
+        var a = all[i - 1], b = all[i];
+        if (a.of && a.of === b.of) { d += "L" + b.x.toFixed(1) + " " + b.y.toFixed(1); continue; }
+        var sag = Math.min(70, (b.x - a.x) * .13) + 4;
+        d += "Q" + ((a.x + b.x) / 2).toFixed(1) + " " + (Math.max(a.y, b.y) + sag).toFixed(1) + " " + b.x.toFixed(1) + " " + b.y.toFixed(1);
+      }
+      svg.setAttribute("viewBox", "0 0 " + box.width.toFixed(0) + " " + box.height.toFixed(0));
+      svg.setAttribute("width", box.width.toFixed(0)); svg.setAttribute("height", box.height.toFixed(0));
+      var stake = function (x) { return '<rect class="post" x="' + (x - 7).toFixed(1) + '" y="' + (y0 - 14).toFixed(1) + '" width="14" height="' + (box.height - y0 + 14).toFixed(1) + '" rx="3"/>'; };
+      svg.innerHTML = '<defs><linearGradient id="stake" x1="0" x2="1"><stop offset="0" stop-color="#5b3d22"/><stop offset=".45" stop-color="#9a7148"/><stop offset="1" stop-color="#4a3019"/></linearGradient></defs>' +
+        '<path class="drop" d="' + d + '"/><path class="cord" d="' + d + '"/><path class="twist" d="' + d + '"/>' + stake(post[0]) + stake(post[1]);
+    };
+    var later = 0;
+    new ResizeObserver(function () { cancelAnimationFrame(later); later = requestAnimationFrame(lay); }).observe(rack);
+    if (document.fonts) document.fonts.ready.then(lay);
+  }
 
   /* Only pieces on screen sway; the rest give their layer back. Each keeps its own time. */
   var watcher = new IntersectionObserver(function (seen) {
@@ -55,7 +91,7 @@
 
   /* ---------- close-up ---------- */
   var view = document.createElement("dialog");
-  view.className = "close-up";
+  view.className = "close-up" + (line ? " line" : "");
   view.setAttribute("aria-labelledby", "piece-name");
   view.innerHTML = '<button class="round shut" data-shut aria-label="Close">&times;</button><div class="close-grid"><div class="show"><div class="rod"></div><div class="spot"></div><div class="tags" role="group" aria-label="Views"></div>' +
     '<div class="moves"><button class="round" data-step="-1" aria-label="Previous piece">&larr;</button><span data-place></span><button class="round" data-step="1" aria-label="Next piece">&rarr;</button></div></div><div class="facts" aria-live="polite"></div></div>';
